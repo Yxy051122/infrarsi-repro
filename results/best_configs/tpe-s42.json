@@ -1,0 +1,20 @@
+{
+  "experiment_id": "tpe-s42",
+  "strategy": "tpe",
+  "seed": 42,
+  "promoted": "c16",
+  "config": {
+    "optim": "adamw_torch_fused",
+    "use_liger_kernel": true,
+    "torch_compile": false,
+    "gradient_checkpointing": true,
+    "tf32": false,
+    "dataloader_num_workers": 4,
+    "dataloader_pin_memory": true,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 1,
+    "fsdp_config": "fsdp_v2_noreshard.json",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  },
+  "code_modified": false
+}

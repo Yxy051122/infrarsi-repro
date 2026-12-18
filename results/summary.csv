@@ -1,0 +1,4 @@
+strategy,n_valid,paired_mean,paired_std,paired_min,paired_max,orig_mean,orig_std,orig_min,orig_max,convfix_mean,convfix_std,convfix_min,convfix_max,total_gpu_hours,total_llm_tokens
+random,5,1.3191,0.0924,1.2608,1.4831,1.3159,0.0923,1.2646,1.4805,1.2062,0.0846,1.1592,1.3572,17.17,0
+tpe,3,1.3423,0.1250,1.2553,1.4856,1.3421,0.1207,1.2652,1.4812,1.2303,0.1107,1.1598,1.3578,10.79,0
+bcomp,3,1.2938,0.0552,1.2302,1.3292,1.2834,0.0584,1.2161,1.3205,1.1765,0.0535,1.1148,1.2105,27.31,529504

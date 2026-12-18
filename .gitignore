@@ -1,0 +1,15 @@
+# Python / virtual environments
+venv/
+venv-gpu/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Upstream clone (created by setup_env.sh)
+upstream/
+
+# Local runtime artifacts
+.infrarsi/
+*.log
+.DS_Store

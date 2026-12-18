@@ -1,0 +1,20 @@
+{
+  "experiment_id": "bcomp-s43",
+  "strategy": "bcomp",
+  "seed": 43,
+  "promoted": "c20",
+  "config": {
+    "optim": "adamw_torch_fused",
+    "use_liger_kernel": true,
+    "torch_compile": false,
+    "gradient_checkpointing": false,
+    "tf32": true,
+    "dataloader_num_workers": 4,
+    "dataloader_pin_memory": true,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "fsdp_config": "fsdp_v2.json",
+    "PYTORCH_CUDA_ALLOC_CONF": ""
+  },
+  "code_modified": true
+}

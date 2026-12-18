@@ -1,0 +1,32 @@
+schema: infrarsi-project-v1
+name: q9-a100
+framework: hf_trainer
+launch:
+  command: '{python} -m torch.distributed.run --nproc_per_node {gpus} --master_port 29640 train_hf.py --output_dir out
+    --save_strategy no --max_steps {steps} --logging_steps 1 --disable_tqdm true --report_to none --learning_rate 1e-5
+    --bf16 true --fsdp "full_shard auto_wrap" --model_path $MODEL_PATH --packed $PACKED --seq_len 4096 {args}'
+  timeout_s: 1800
+config: {file: null}
+knobs:
+  optim: {type: str, flag: --optim, choices: [adamw_torch, adamw_torch_fused], default: adamw_torch}
+  use_liger_kernel: {type: bool, flag: --use_liger_kernel, style: value, default: false}
+  torch_compile: {type: bool, flag: --torch_compile, style: value, default: false}
+  gradient_checkpointing: {type: bool, flag: --gradient_checkpointing, style: value, default: true}
+  tf32: {type: bool, flag: --tf32, style: value, default: false}
+  dataloader_num_workers: {type: int, flag: --dataloader_num_workers, choices: [0, 2, 4, 8], default: 2}
+  dataloader_pin_memory: {type: bool, flag: --dataloader_pin_memory, style: value, default: true}
+  per_device_train_batch_size: {type: int, flag: --per_device_train_batch_size, choices: [1, 2], default: 1}
+  gradient_accumulation_steps: {type: int, flag: --gradient_accumulation_steps, choices: [2, 1], default: 2}
+  fsdp_config: {type: str, flag: --fsdp_config, choices: [fsdp_v2.json, fsdp_v2_noreshard.json], default: fsdp_v2.json}
+  PYTORCH_CUDA_ALLOC_CONF: {type: str, env: PYTORCH_CUDA_ALLOC_CONF, choices: ['', 'expandable_segments:True'], default: ''}
+constraints: []
+code: {mutable: [train_patches.py], frozen: [train_hf.py, fsdp_v2.json, fsdp_v2_noreshard.json], readable: []}
+workload:
+  steps: 30
+  window: [11, 30]
+  invariants: {global_batch: per_device_train_batch_size * gradient_accumulation_steps * gpus}
+  seq_len: 4096
+model: {params_b: 8.95, layers: 32, hidden: 4096, ffn: 12288, heads: 16, kv_heads: 4, vocab: 248320}
+hardware: {gpus: 8, memory_gib: 80, gpu_type: NVIDIA A100-SXM4-80GB}
+verify: {tolerance: 0.03}
+search: {budget: {screens: 16, wall_hours: 8}}

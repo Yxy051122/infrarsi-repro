@@ -1,0 +1,1 @@
+{"version": 2, "reshard_after_forward": true, "transformer_layer_cls_to_wrap": ["Qwen3_5DecoderLayer"]}
